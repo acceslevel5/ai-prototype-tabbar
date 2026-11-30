@@ -620,7 +620,45 @@ html.money-hidden .invest__total b, html.money-hidden .invest__value { filter: b
   --o: calc(var(--ai-is, 48px) * 0.76);
   left: calc((var(--ai-is, 48px) - var(--o)) / 2); top: calc((var(--ai-is, 48px) - var(--o)) / 2); width: var(--o); height: var(--o);
 }
-.ai[data-state="teaser"] { left: 16px; width: calc(100% - 32px); bottom: var(--ai-tb, 84px); transition-property: left, width, height, border-radius, background-color, box-shadow, transform, bottom; }
+/* teaser — წრე ადგილზე რჩება, რჩევა/საუბარი მის ზემოთ „სფიჩ ბაბლად" ჩნდება */
+.ai[data-state="idle"], .ai[data-state="teaser"] { overflow: visible; }
+.ai[data-state="teaser"] {
+  left: calc(100% - var(--ai-ir, 16px) - var(--ai-is, 48px)); bottom: var(--ai-ib, 16px);
+  width: var(--ai-is, 48px); height: var(--ai-is, 48px); border-radius: calc(var(--ai-is, 48px) / 2);
+  transition-property: left, width, height, border-radius, background-color, box-shadow, bottom, opacity;
+}
+.ai[data-state="teaser"] .ai__orb {
+  --o: calc(var(--ai-is, 48px) * 0.76);
+  left: calc((var(--ai-is, 48px) - var(--o)) / 2); top: calc((var(--ai-is, 48px) - var(--o)) / 2); width: var(--o); height: var(--o);
+}
+.ai-layer:has(.ai__teaser:active) .ai[data-state="teaser"] { transform: none; }
+.ai[data-state="teaser"]::before, .ai__beam { display: none; }
+/* ბაბლი: წრის ზემოთ, მარჯვნივ გასწორებული, კუდით წრისკენ */
+.ai__teaser {
+  inset: auto 0 calc(100% + 12px) auto; display: grid; align-items: center;
+  width: max-content; max-width: calc(var(--app-w) - var(--ai-ir, 16px) - 16px); min-width: 0; height: 44px; padding: 0 16px;
+  border-radius: 22px 22px 6px 22px; background: rgba(255, 255, 255, 0.94); box-shadow: var(--glass-ring);
+  -webkit-mask-image: none; mask-image: none;
+  opacity: 0; transform: translateY(10px) scale(0.6); transform-origin: calc(100% - var(--ai-is, 48px) / 2) calc(100% + 12px);
+  pointer-events: none; transition: opacity 160ms ease, transform 240ms var(--ai-ease);
+}
+.ai__teaser > * { grid-area: 1 / 1; min-width: 0; }
+.ai__teaser::after {
+  content: ""; position: absolute; right: calc(var(--ai-is, 48px) / 2 - 7px); bottom: -5px; width: 14px; height: 14px;
+  border-radius: 0 0 4px 0; background: inherit; transform: rotate(45deg); box-shadow: 0.5px 0.5px 0 rgba(0, 0, 0, 0.08);
+}
+.ai[data-state="teaser"] .ai__teaser {
+  opacity: 1; transform: none; pointer-events: auto;
+  transition: opacity 220ms ease 80ms, transform 520ms cubic-bezier(0.34, 1.4, 0.64, 1) 40ms;
+}
+.ai[data-state="teaser"] .ai__teaser:active { transform: scale(0.97); transition-duration: 120ms; transition-delay: 0ms; }
+.ai[data-state="open"] .ai__teaser { opacity: 0; transition: opacity 100ms ease; }
+.ai__teaser-text, .ai__convo { position: static; left: auto; right: auto; top: auto; text-overflow: ellipsis; }
+.ai.is-proactive .ai__teaser-text { right: auto; }
+.ai.is-chat .ai__convo { right: auto; }
+/* × რჩევაზე / საუბრის შეკეცვა — ბაბლის მარჯვენა კიდეზე */
+.ai.is-proactive .ai__teaser, .ai.is-chat .ai__teaser { padding-right: 44px; }
+.ai__dismiss, .ai__collapse { top: auto; right: 8px; bottom: calc(100% + 12px + 8px); }
 .ai[data-state="open"] {
   bottom: max(8px, calc(env(safe-area-inset-bottom) - 12px));
   transition:
@@ -645,3 +683,4 @@ html:has(.screen.is-active.kb-open) .ai:not([data-state="open"]) { opacity: 0; t
 .bog-tabbar.tabbar { padding-right: calc(var(--spacing-padding-large) + 66px); }
 /* ფლოუ: primary ღილაკი მოკლდება, მარჯვნივ AI-ს წრე (48) + 8 */
 .bank-bar > .bog-btn[data-type="primary"]:last-child { align-self: flex-start; width: calc(100% - 56px); }
+.ai.is-pulling .ai__teaser { transition: none !important; }

@@ -327,7 +327,8 @@ function open() {
   clearTimeout(closeTimer)
   ai.classList.remove('is-closing', 'has-unread')
   if (!started) renderPrompts()
-  if (ai.dataset.state === 'idle' && !reduced) return openFromButton()
+  // წრე ყოველთვის ადგილზეა (აბრა მის ზემოთ ბაბლია) — პანელი ყოველთვის წრიდან იშლება
+  if (ai.dataset.state !== 'open' && !reduced) return openFromButton()
   ai.classList.remove('from-button')
   setState('open')
 }
@@ -340,7 +341,8 @@ function close() {
   if (ctxCurrent) setContext(null, true)
   setListening(false)
   toggleMenu(false)
-  if (teaserDone && !started && !reduced) return closeToButton() // საუბრისას ყოველთვის აბრად იკეცება, რომ კონტექსტი ჩანდეს
+  // პანელი წრეში იკეცება; საუბრისას მის ზემოთ ბაბლი რჩება, რომ კონტექსტი ჩანდეს
+  if (!reduced) return closeToButton(teaserDone && !started ? 'idle' : 'teaser')
   ai.classList.add('is-closing')
   clearTimeout(closeTimer)
   closeTimer = setTimeout(() => ai.classList.remove('is-closing'), cssMs('--close-dur') + 60)
@@ -387,7 +389,7 @@ function openFromButton() {
     ai.classList.remove('no-geom', 'is-revealing')
   }, () => {})
 }
-function closeToButton() {
+function closeToButton(next = 'idle') {
   stopMorph()
   ai.classList.add('no-geom', 'is-revealing', 'is-closing-btn')
   document.documentElement.classList.remove('ai-open')
@@ -404,7 +406,7 @@ function closeToButton() {
   ]
   morph[0].finished.then(() => {
     // ხილული ფორმა უკვე ღილაკია — გეომეტრიას უხილავად ვცვლით და clip-ს ვხსნით
-    setState('idle')
+    setState(next)
     ai.offsetWidth
     stopMorph()
     requestAnimationFrame(() => ai.classList.remove('no-geom', 'is-revealing', 'is-closing-btn', 'from-button'))
@@ -444,13 +446,13 @@ collapseBtn.addEventListener('click', (e) => { e.stopPropagation(); collapsePill
     if (!moved && Math.abs(dy) < 6) return
     moved = true
     ai.classList.add('is-pulling')
-    const down = Math.max(0, dy)
-    const up = Math.min(0, dy)
-    // ქვემოთ: სიმაღლე იზრდება რეზინასავით (რაც მეტს სწევ, მით ნაკლებად იჭიმება)
-    ai.style.height = `${44 + 70 * (1 - Math.exp(-down / 110))}px`
-    ai.style.setProperty('--pull', Math.min(1, down / 80).toFixed(3))
-    // ზემოთ: ოდნავ მიჰყვება და პატარავდება
-    ai.style.transform = up ? `translateY(${-up * 0.3}px) scale(${Math.max(0.9, 1 + up / 500)})` : ''
+    const pullUp = Math.max(0, dy)
+    const down = Math.min(0, dy)
+    // ზემოთ: ბაბლი რეზინასავით მიჰყვება და ოდნავ იზრდება; ქვემოთ: წრისკენ ჩადის და პატარავდება
+    pill.style.transform = pullUp
+      ? `translateY(${-28 * (1 - Math.exp(-pullUp / 90))}px) scale(${1 + 0.04 * (1 - Math.exp(-pullUp / 90))})`
+      : `translateY(${-down * 0.35}px) scale(${Math.max(0.8, 1 + down / 300)})`
+    pill.style.opacity = down ? Math.max(0.3, 1 + down / 120) : ''
   })
   const end = () => {
     if (y0 === null) return
@@ -459,17 +461,14 @@ collapseBtn.addEventListener('click', (e) => { e.stopPropagation(); collapsePill
     const v = dy / Math.max(1, performance.now() - t0) // px/ms
     dragEnd = performance.now()
     ai.classList.remove('is-pulling')
-    ai.style.transform = ''
-    ai.style.removeProperty('--pull')
+    pill.style.transform = pill.style.opacity = ''
     if (dy > 48 || (dy > 16 && v > 0.45)) {
       // გაშვება: inline სიმაღლე იხსნება და იმავე კადრში პანელი იშლება — გადასვლა თითის ადგილიდან იწყება
-      ai.style.height = ''
       pill.click()
     } else if (dy < -26 || (dy < -10 && v < -0.45)) {
-      ai.style.height = ''
       collapsePill()
     } else {
-      ai.style.height = '' // უკან ბრუნდება
+      // უკან ბრუნდება
     }
   }
   pill.addEventListener('pointerup', end)
@@ -480,6 +479,8 @@ collapseBtn.addEventListener('click', (e) => { e.stopPropagation(); collapsePill
   }, true)
 }
 $('.ai__orb').addEventListener('click', () => (ai.dataset.state === 'open' ? null : open()))
+// წრის კიდეზე დაჭერაც ხსნის (ბაბლი და მისი ღილაკები თავისას აკეთებს)
+ai.addEventListener('click', (e) => { if (ai.dataset.state !== 'open' && !e.target.closest('.ai__teaser, .ai__orb, button')) open() })
 backdrop.addEventListener('click', close)
 
 /* --- ფრომფთების სია (Figma: Crypto - Ai Expanded) --- */
