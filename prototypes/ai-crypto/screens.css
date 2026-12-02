@@ -684,3 +684,162 @@ html:has(.screen.is-active.kb-open) .ai:not([data-state="open"]) { opacity: 0; t
 /* ფლოუ: primary ღილაკი მოკლდება, მარჯვნივ AI-ს წრე (48) + 8 */
 .bank-bar > .bog-btn[data-type="primary"]:last-child { align-self: flex-start; width: calc(100% - 56px); }
 .ai.is-pulling .ai__teaser { transition: none !important; }
+
+/* ================= საკუთარ ანგარიშზე გადარიცხვა (transfer.js · Figma 293:98313) ================= */
+/* ტრანზაქციები */
+.xf-page { display: flex; flex-direction: column; gap: 32px; padding: 0 16px 32px; }
+.xf-sec { display: flex; flex-direction: column; gap: 16px; }
+.xf-head { display: flex; align-items: center; gap: 4px; min-height: 20px; }
+.xf-head h2, .xf-h { flex: 1; margin: 0; font-size: 17px; line-height: 20px; font-weight: 600; letter-spacing: -0.1px; color: var(--text-primary); }
+.xf-small { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; margin: -6px 0; padding: 0 16px; border: 0; border-radius: 100px; background: rgba(108, 112, 117, 0.1); font: inherit; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-primary); cursor: pointer; }
+.xf-small img { width: 16px; height: 16px; }
+.xf-small img[src$="search-12.svg"] { width: 12px; height: 12px; margin: 0 2px; }
+.xf-cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 8px; }
+.xf-cat { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text-primary); text-align: center; cursor: pointer; }
+.xf-cat > span:last-child { max-width: 109px; }
+.xf-cat__ico { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 24px; background: rgba(255, 92, 10, 0.08); transition: transform 180ms var(--ai-ease); }
+.xf-cat__ico img { width: 24px; height: 24px; }
+.xf-cat:active .xf-cat__ico { transform: scale(0.92); }
+.xf-tpls { display: flex; gap: 4px; margin: 0 -16px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+.xf-tpls::-webkit-scrollbar { display: none; }
+.xf-tpl { display: flex; flex: none; flex-direction: column; align-items: center; gap: 4px; width: 109px; padding: 0; border: 0; background: none; font: inherit; text-align: center; cursor: pointer; }
+.xf-tpl__ico { display: grid; place-items: center; width: 56px; height: 56px; box-sizing: border-box; border-radius: 24px; background: rgba(1, 1, 1, 0.04); overflow: hidden; }
+.xf-tpl__ico img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.xf-tpl__ico.is-media { border-radius: 50%; background: none; box-shadow: inset 0 0 0 0.5px rgba(108, 112, 117, 0.12); }
+.xf-tpl__ico.is-media img { width: 56px; height: 56px; }
+.xf-tpl__ico.is-home { border-radius: 50%; background: #609a7c; }
+.xf-tpl__ico.is-home img { width: 16px; height: 16px; border-radius: 0; }
+.xf-tpl__name { width: 89px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text-primary); overflow-wrap: anywhere; }
+.xf-tpl:first-child .xf-tpl__name { width: 109px; }
+.xf-tpl__debt { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text-error, #da1e28); }
+.xf-contacts { display: flex; flex-direction: column; }
+.xf-contact { display: flex; align-items: center; gap: 12px; padding: 8px 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+.xf-contact__ico { display: grid; place-items: center; width: 40px; height: 40px; flex: none; }
+.xf-contact__ico::before { content: ""; position: absolute; }
+.xf-contact__ico img { width: 16px; height: 16px; padding: 10px; border-radius: 24px; background: rgba(121, 56, 234, 0.04); }
+.xf-contact__img { width: 36px; height: 36px; margin: 0 2px; flex: none; border-radius: 32px; object-fit: cover; }
+.xf-contact__name { flex: 1; padding: 12px 0; font-size: 14px; line-height: 18px; font-weight: 500; color: var(--text-primary); }
+.xf-contact__name.is-dim { color: rgba(1, 1, 1, 0.92); }
+.xf-contact__go { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 100px; background: rgba(255, 92, 10, 0.08); }
+.xf-contact__go.is-dim { background: rgba(255, 96, 10, 0.04); }
+.xf-contact__go img { width: 11.375px; height: 13px; }
+
+/* ფორმა */
+.xf-form, .xf-picks { display: flex; flex-direction: column; padding: 0 16px; }
+.xf-picks { gap: 32px; }
+.xf-block { display: flex; flex-direction: column; gap: 16px; }
+.xf-swap { align-self: center; display: grid; place-items: center; width: 32px; height: 32px; margin: 24px 0 16px; padding: 0; border: 0; border-radius: 100px; background: rgba(108, 112, 117, 0.1); cursor: pointer; }
+.xf-swap img { width: 16px; height: 16px; }
+.xf-swap:active { background: rgba(108, 112, 117, 0.18); }
+.xf-details { margin-top: 32px; }
+.xf-details[hidden] { display: none; }
+.xf-chooser { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 72px; box-sizing: border-box; padding: 13px 12px; border: 0; border-radius: 12px; background: rgba(108, 112, 117, 0.06); font: inherit; text-align: left; color: var(--text-primary); cursor: pointer; transition: transform 180ms var(--ai-ease); }
+.xf-chooser:active { transform: scale(0.98); }
+.xf-chooser__text { display: flex; flex: 1; min-width: 0; flex-direction: column; padding: 2px 0; }
+.xf-chooser__label { display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 18px; font-weight: 500; color: var(--text-secondary); white-space: nowrap; }
+.xf-chooser__label img { width: 12px; height: 12px; }
+.xf-chooser__text b { font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.1px; white-space: nowrap; }
+.xf-chooser__ph { font-size: 15px; line-height: 20px; font-weight: 500; color: var(--text-secondary); }
+.xf-chooser__media { display: flex; flex: none; }
+.xf-card-empty { width: 65px; height: 40px; }
+.xf-chev { flex: none; width: 16px; height: 16px; margin-left: -4px; background: var(--text-primary); -webkit-mask: url(assets/x/chev-right-16.svg) center / 16px no-repeat; mask: url(assets/x/chev-right-16.svg) center / 16px no-repeat; }
+/* ბარათის გამოსახულება: წინა + (SOLO-ზე) უკანა ბარათი */
+.xf-card { position: relative; display: block; width: 89px; height: 56px; }
+.xf-card.is-small { width: 64.29px; height: 40px; }
+.xf-card__front { position: relative; display: block; width: 100%; height: 100%; border-radius: 4px; object-fit: cover; }
+.xf-card.is-small .xf-card__front { border-radius: 2.9px; }
+.xf-card__back { position: absolute; right: 6px; top: -5.7px; width: 77px; height: 48.45px; border-radius: 4px; }
+.xf-card__shade { position: absolute; right: 6px; top: 0.3px; width: 77px; height: 42px; border-radius: 4px; background: #fff; box-shadow: 0 -4px 4px 4px rgba(0, 0, 0, 0.08); }
+.xf-card.is-small .xf-card__back { right: 4.2px; top: -4.1px; width: 56px; height: 35.24px; border-radius: 2.9px; }
+.xf-card.is-small .xf-card__shade { right: 4.2px; top: 1.06px; width: 56px; height: 30.55px; border-radius: 2.9px; box-shadow: 0 -2.9px 2.9px 2.9px rgba(0, 0, 0, 0.08); }
+.xf-art { display: block; width: 75px; height: 56px; }
+.xf-chooser .xf-art { width: 53.6px; height: 40px; }
+/* ველები */
+.xf-fields { display: flex; flex-direction: column; gap: 16px; }
+.xf-amount { display: flex; flex-direction: column; gap: 4px; }
+.xf-field { display: flex; align-items: center; gap: 12px; height: 56px; box-sizing: border-box; padding: 8px 16px; border-radius: 12px; background: rgba(108, 112, 117, 0.06); cursor: text; transition: background-color 160ms ease, box-shadow 160ms ease; }
+.xf-field__text { display: flex; flex: 1; min-width: 0; flex-direction: column; justify-content: center; }
+.xf-field__label { font-size: 11px; line-height: 16px; font-weight: 500; color: var(--text-secondary); white-space: nowrap; }
+.xf-field__value { display: flex; align-items: center; height: 20px; font-size: 16px; line-height: 20px; font-weight: 500; color: var(--text-primary); }
+.xf-field__sym { margin-left: 4px; }
+.xf-field:not(.has-value) .xf-field__value { display: none; }
+.xf-field__input { width: 100%; height: 20px; margin: 0; padding: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 16px; line-height: 20px; font-weight: 500; color: var(--text-primary); }
+.xf-field--text:focus-within { background: #fff; box-shadow: inset 0 0 0 1.5px var(--text-secondary); }
+.xf-field__cur { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-primary); }
+.xf-caret { display: none; width: 1.5px; height: 20px; margin: 0 1px; background: var(--bank-accent, #ff5c0a); animation: caret 1s steps(1) infinite; }
+.xf-clear { display: none; width: 16px; height: 16px; flex: none; margin-right: 4px; padding: 0; border: 0; background: var(--text-primary); -webkit-mask: url(../../bog-ui/icons/close-12.svg) center / 12px no-repeat; mask: url(../../bog-ui/icons/close-12.svg) center / 12px no-repeat; cursor: pointer; }
+.kb-open .xf-field[data-act="amount"] { background: #fff; box-shadow: inset 0 0 0 1.5px var(--text-secondary); }
+.kb-open .xf-field[data-act="amount"] .xf-field__value { display: flex; }
+.kb-open .xf-caret { display: block; }
+.kb-open .xf-field.has-value .xf-caret { order: 2; }
+.kb-open .xf-field.has-value .xf-field__sym { order: 1; }
+.kb-open .xf-field.has-value .xf-clear { display: block; }
+.xf-field.is-error { box-shadow: inset 0 0 0 1.5px var(--text-error, #da1e28); }
+.xf-help { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0 0 1px 16px; font-size: 12px; line-height: 16px; font-weight: 600; color: #386285; }
+.xf-help img { width: 12px; height: 12px; padding: 3px 0; }
+.xf-help.is-error { color: var(--text-error, #da1e28); }
+.xf-help[hidden] { display: none; }
+
+/* ტაბ ბარიანი ფორმა: ღილაკი ტაბ ბარის ზემოთ; კლავიატურისას ტაბ ბარი იმალება, ღილაკი და AI კლავიატურის ზემოთ რჩება */
+.xf-own .bank-bar { bottom: calc(66px + max(16px, env(safe-area-inset-bottom))); padding-bottom: 0; transition: bottom 340ms var(--ai-ease); }
+.xf-own .screen__body { padding-bottom: calc(190px + env(safe-area-inset-bottom)); }
+.xf-own .tabbar { transition: transform 300ms var(--ai-ease), opacity 200ms ease; }
+.xf-own.kb-open .tabbar { transform: translateY(100%); opacity: 0; pointer-events: none; }
+.xf-own.kb-open .bank-bar { bottom: var(--kb-h, 260px); padding-bottom: 12px; transform: none; opacity: 1; pointer-events: auto; }
+.xf-own.kb-open .screen__body { padding-bottom: calc(var(--kb-h, 260px) + 140px); }
+html:has(.screen.is-active.kb-open.xf-own) .ai:not([data-state="open"]) { opacity: 1; transform: none; pointer-events: auto; }
+.xf-kb .kb__pad { padding-top: 8px; }
+
+/* ანგარიშის ამორჩევა (Figma: Account Card) */
+.xf-group { display: flex; flex-direction: column; gap: 16px; }
+.xf-pick .bog-picker__box { padding: 16px; border-radius: 16px; background: #f4f4f4; gap: 0; }
+.xf-pick[data-selected] .bog-picker__box { box-shadow: inset 0 0 0 1.5px #515457; }
+.xf-pick .bog-picker__head { align-items: flex-start; }
+.xf-pick .bog-picker__info { gap: 6px; padding: 0 !important; }
+.xf-pick .bog-picker__title { gap: 4px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text-helper); }
+.xf-pick[data-selected] .bog-picker__title { color: var(--text-primary); }
+.xf-star { width: 12px; height: 12px; }
+.xf-pick .bog-amount__value { font-size: 24px; line-height: 32px; font-weight: 600; }
+.xf-pick .bog-amount__currency { font-size: 20px; line-height: 32px; font-weight: 600; letter-spacing: -0.1px; }
+.xf-pick .bog-amount__main { gap: 4px; }
+.xf-pick .bog-amount__balances { margin-top: 4px; }
+.xf-pick .bog-picker__box { position: relative; }
+.xf-pick .bog-picker__head > .xf-card, .xf-pick .bog-picker__head > .xf-art { position: absolute; right: 14px; top: 16px; }
+.xf-pick .bog-picker__head > .xf-card:has(.xf-card__back) { right: 12.5px; top: 20.24px; }
+.xf-pick .bog-amount__balances { gap: 4px; }
+.xf-pick .bog-amount__balance { gap: 0; padding-right: 4px; font-size: 12px; line-height: 18px; }
+.xf-pick .bog-amount__balance + .bog-amount__balance::before { margin-right: 8px; }
+.xf-pick .bog-amount__num { margin-right: 2px; }
+.xf-pick .bog-picker__chips { margin-top: 0; gap: 8px; }
+.xf-pick .bog-picker__expand, .xf-pick:not([data-expanded]):not([data-collapsing]) .bog-picker__expand { margin-top: 0; }
+.xf-pick:is([data-expanded], [data-collapsing]) .bog-picker__expand { margin-top: 16px; }
+.xf-pick .bog-currency-chip { height: 40px; padding: 8px 10px; gap: 4px; background: #fff; box-shadow: inset 0 0 0 1px rgba(108, 112, 117, 0.12); font-size: 14px; line-height: 20px; font-weight: 600; }
+.xf-pick .bog-currency-chip > .bog-flag { margin-right: 4px; }
+.xf-pick .bog-currency-chip[aria-pressed="true"] { padding-right: 14px; background: rgba(255, 92, 10, 0.16); box-shadow: inset 0 0 0 1px rgba(255, 142, 66, 0.52); }
+.xf-pick .bog-currency-chip[aria-pressed="true"]::before { width: 10px; height: 10px; margin-left: 4px; -webkit-mask-image: url(assets/x/check-10.svg); mask-image: url(assets/x/check-10.svg); }
+.xf-pick.is-taken { opacity: 0.45; }
+
+/* შედეგი: ორი ღილაკი, ორივე მოკლე (მარჯვნივ AI) */
+.xf-ok .bog-result { margin: 18vh auto 0; width: calc(100% - 32px); }
+.xf-ok .bank-bar { gap: 8px; }
+.xf-ok .bank-bar > .bog-btn { align-self: flex-start; width: calc(100% - 56px); }
+.xfer .topbar__title { margin-right: 0; }
+.xfer .topbar__title + .topbar__spacer { display: none; }
+/* ტაბ ბარისას AI ტაბ ბარშია — ღილაკი სრული სიგანისაა; კლავიატურისას მოკლდება */
+.xf-own .bank-bar > .bog-btn[data-type="primary"]:last-child { width: 100%; transition: width 300ms var(--ai-ease); }
+.xf-own.kb-open .bank-bar > .bog-btn[data-type="primary"]:last-child { width: calc(100% - 56px); }
+/* გაშლილი ბარათის ჩიპებს visibility: visible აქვს — დამალულ ეკრანზე არ უნდა გამოჩნდეს */
+.stage > .screen:not(.is-active) .bog-picker__chips { visibility: hidden !important; }
+/* AI გადარიცხვის ფორმაში: გაფრთხილება (საკრედიტო ანგარიში), ჩაწერილი თანხის ნიშანი და მინიშნება, შემდეგი ნაბიჯი შედეგზე */
+.xf-guard { margin-top: 0; }
+.xf-guard p { margin-bottom: 12px; }
+.xf-guard__btns { display: flex; flex-wrap: wrap; gap: 8px; margin-left: 24px; }
+.xf-guard__btns .bog-btn { margin-left: 0; }
+.xf-field.is-ai:not(.is-error) { box-shadow: inset 0 0 0 1.5px rgba(138, 63, 252, 0.28); }
+.kb-open .xf-field.is-ai[data-act="amount"] { box-shadow: inset 0 0 0 1.5px var(--text-secondary); }
+.xf-ai-hint { margin: 2px 0 0 16px; }
+.xf-ai-hint .ai-mark { width: 12px; height: 12px; }
+.xf-field__value:has(.ai-writing) .xf-field__sym { opacity: 0; }
+.xf-field__sym { transition: opacity 300ms ease; }
+.xf-ok .bog-result { margin-top: 12vh; }
+.xf-ok .xf-ns { margin: 32px 16px 0; }

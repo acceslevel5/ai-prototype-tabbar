@@ -46,7 +46,7 @@
     summary: { tab: 'my-space', orb: 'edge', parent: 'deposit' },
     success: { tab: 'my-space', orb: 'edge', parent: 'myspace' },
   }
-  const TAB_ROOT = { home: 'home', 'my-space': 'myspace', hub: 'hub' }
+  const TAB_ROOT = { home: 'home', 'my-space': 'myspace', payments: 'xfer', hub: 'hub' }
   const scr = (name) => q(`[data-screen="${name}"]`)
   const stack = []
   let moving = null
@@ -78,10 +78,11 @@
     const tb = q('.tabbar', s)
     const bar = tb && q('.bog-tabbar__bar', tb)
     const bank = q('.bank-bar', s)
-    const btn = bank && q(':scope > .bog-btn[data-type="primary"]:last-child', bank)
+    const btn = bank && q(':scope > .bog-btn:last-child', bank)
     const safe = typeof safeProbe !== 'undefined' ? safeProbe.offsetHeight : 0
     let mode, size, right, bottom, teaser
-    if (bar && bar.offsetHeight) {
+    // ეკრანის ციფრული კლავიატურისას ტაბ ბარი იმალება — წრე ღილაკის გვერდით ჯდება
+    if (bar && bar.offsetHeight && !s.classList.contains('kb-open')) {
       // ტაბ ბარის მინის კიდე ზოლს 4px-ით სცდება — წრე იმავე სიმაღლისაა და იმავე ხაზზე დგას
       const top = tb.offsetTop + bar.offsetTop - 4
       size = bar.offsetHeight + 8
